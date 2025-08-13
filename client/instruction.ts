@@ -19,25 +19,46 @@ const CounterInstructionSchema = new Map([
   [
     CounterInstructionType,
     {
-      kind: 'enum',
-      field: 'variant',
+      kind: "enum",
+      field: "variant",
       values: [
-        ['Increment', { kind: 'struct', fields: [['value', 'u32']] }],
-        ['Decrement', { kind: 'struct', fields: [['value', 'u32']] }],
+        ["Increment", { kind: "struct", fields: [["value", "u32"]] }],
+        ["Decrement", { kind: "struct", fields: [["value", "u32"]] }],
       ],
     },
   ],
 ]);
 
-export function createIncrementInstructionData(value: number) {
-  const instruction = new CounterInstruction(CounterInstructionType.Increment, value);
-  return Buffer.from(borsh.serialize(CounterInstructionSchema as unknown as borsh.Schema, instruction));
+function createIncrementInstructionData(value: number) {
+  const instruction = new CounterInstruction(
+    CounterInstructionType.Increment,
+    value
+  );
+  return Buffer.from(
+    borsh.serialize(
+      CounterInstructionSchema as unknown as borsh.Schema,
+      instruction
+    )
+  );
 }
 
-export function createDecrementInstructionData(value: number) {
-  const instruction = new CounterInstruction(CounterInstructionType.Decrement, value);
-  return Buffer.from(borsh.serialize(CounterInstructionSchema as unknown as borsh.Schema, instruction));
+function createDecrementInstructionData(value: number) {
+  const instruction = new CounterInstruction(
+    CounterInstructionType.Decrement,
+    value
+  );
+  return Buffer.from(
+    borsh.serialize(
+      CounterInstructionSchema as unknown as borsh.Schema,
+      instruction
+    )
+  );
 }
 
-export { CounterInstruction, CounterInstructionType, CounterInstructionSchema, createIncrementInstructionData, createDecrementInstructionData };
-  
+export {
+  CounterInstruction,
+  CounterInstructionType,
+  CounterInstructionSchema,
+  createIncrementInstructionData,
+  createDecrementInstructionData,
+};
